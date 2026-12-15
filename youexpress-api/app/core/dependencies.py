@@ -7,7 +7,7 @@ def pagination_params(
     limit: int = Query(10, ge=1, le=100, description="Nombre d'éléments par page"),
     sort_by: str = Query("id", description="Colonne de tri"),
     order: Literal["asc", "desc"] = Query("desc", description="Ordre de tri"),
-) -> dict:
+):
     return {
         "skip": (page - 1) * limit,
         "limit": limit,
