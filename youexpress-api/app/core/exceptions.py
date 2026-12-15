@@ -5,30 +5,30 @@ from app.core.logging import logger
 
 
 class AppException(Exception):
-    def __init__(self, message: str, status_code: int = 400) -> None:
+    def __init__(self, message: str, status_code: int = 400):
         self.message = message
         self.status_code = status_code
         super().__init__(message)
 
 
 class NotFoundException(AppException):
-    def __init__(self, message: str) -> None:
+    def __init__(self, message: str):
         super().__init__(message=message, status_code=404)
 
 
 class BusinessRuleException(AppException):
-    def __init__(self, message: str) -> None:
+    def __init__(self, message: str):
         super().__init__(message=message, status_code=400)
 
 
 class ExternalServiceException(AppException):
-    def __init__(self, message: str) -> None:
+    def __init__(self, message: str):
         super().__init__(message=message, status_code=502)
 
 
-def register_exception_handlers(app: FastAPI) -> None:
+def register_exception_handlers(app: FastAPI):
     @app.exception_handler(AppException)
-    async def app_exception_handler(request: Request, exc: AppException) -> JSONResponse:
+    async def app_exception_handler(request: Request, exc: AppException):
         logger.warning(f"{request.method} {request.url.path} -> {exc.message}")
         return JSONResponse(
             status_code=exc.status_code,
@@ -36,7 +36,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
     @app.exception_handler(Exception)
-    async def general_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    async def general_exception_handler(request: Request, exc: Exception):
         logger.error(f"Unexpected error on {request.url.path}: {exc}")
         return JSONResponse(
             status_code=500,
