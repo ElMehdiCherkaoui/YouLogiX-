@@ -1,6 +1,20 @@
-venv/
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment variables
 .env
-.ruff_cache/
+
+# IDE & OS
 .vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
