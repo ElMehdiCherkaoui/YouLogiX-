@@ -1,16 +1,16 @@
-from app.modules.clients.models import Client
-from app.modules.clients.schemas import ClientResponse
+from app.modules.destinataires.models import Destinataire
+from app.modules.destinataires.schemas import DestinataireResponse
 
-def to_client_response(client: Client):
-    return ClientResponse(
-        id=client.id,
-        nom=client.nom,
-        prenom=client.prenom,
-        email=client.email,
-        telephone=client.telephone,
-        adresse=client.adresse,
-        ville=client.ville,
-        code_postal=client.code_postal,
-        pays=client.pays,
+
+def to_destinataire_response(destinataire: Destinataire) -> DestinataireResponse:
+    return DestinataireResponse(
+        id=destinataire.id,
+        nom=destinataire.nom,
+        prenom=destinataire.prenom,
+        email=destinataire.email,
+        telephone=destinataire.telephone,
+        adresse=destinataire.adresse,
+        ville=destinataire.ville,
+        code_postal=destinataire.code_postal,
+        pays=destinataire.pays,
     )
-
