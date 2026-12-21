@@ -1,12 +1,13 @@
 from typing import Literal
+
 from fastapi import Query
 
 
 def pagination_params(
-    page: int = Query(1, ge=1, description="Numéro de page"),
-    limit: int = Query(10, ge=1, le=100, description="Nombre d'éléments par page"),
-    sort_by: str = Query("id", description="Colonne de tri"),
-    order: Literal["asc", "desc"] = Query("desc", description="Ordre de tri"),
+    page: int = Query(1, ge=1, description="Page number"),
+    limit: int = Query(10, ge=1, le=100, description="Items per page"),
+    sort_by: str = Query("id", description="Column to sort by"),
+    order: Literal["asc", "desc"] = Query("desc", description="Sort order"),
 ):
     return {
         "skip": (page - 1) * limit,
