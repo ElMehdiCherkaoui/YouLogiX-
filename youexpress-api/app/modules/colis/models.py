@@ -13,6 +13,8 @@ class Colis(Base):
     description = Column(String(255), nullable=False)
     poids = Column(Float, nullable=False)
     statut = Column(String(50), nullable=False, default="créé")
+    ville_destination = Column(String(100), nullable=False, server_default="Casablanca")
+    priorite = Column(String(20), nullable=False, default="normale", server_default="normale")
 
     id_client = Column(Integer, ForeignKey("clients.id"), nullable=False)
     id_destinataire = Column(Integer, ForeignKey("destinataires.id"), nullable=False)
