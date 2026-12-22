@@ -5,6 +5,7 @@ from sqlalchemy import engine_from_config, pool
 
 from app.core.config import settings
 from app.core.database import Base
+from app.modules.auth.models import Utilisateur
 from app.modules.zones.models import Zone
 from app.modules.clients.models import Client
 from app.modules.destinataires.models import Destinataire
