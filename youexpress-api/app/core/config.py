@@ -11,6 +11,13 @@ class Settings(BaseSettings):
     DATABASE_URL: str = (
         "postgresql+psycopg://postgres:password@localhost:5432/youexpress"
     )
+    TEST_DATABASE_URL: str = (
+        "postgresql+psycopg://postgres:password@localhost:5432/youexpress_test"
+    )
+
+    SECRET_KEY: str = "change_me_to_a_long_random_secret_key_min_32_chars"
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
     LLM_API_URL: str = (
         "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
